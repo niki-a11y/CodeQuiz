@@ -1,0 +1,889 @@
+/* --- 1. Global Styles & Variables --- */
+:root {
+    --primary-color: #0077b6;
+    --primary-dark: #035397;
+    --dark-bg: #042A38;
+    --light-bg: #cde8ff;
+    --text-light: #ffffff;
+    --text-dark: #333333;
+    --card-bg: #ffffff;
+    --border-color: #e0e0e0;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --font-family: 'Poppins', sans-serif;
+    --border-radius: 8px;
+}
+
+body {
+    font-family: var(--font-family);
+    margin: 0;
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 0 2rem;
+    flex: 1;
+}
+
+/* --- 2. Header & Footer --- */
+.main-header {
+    background-color: var(--card-bg);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow);
+}
+
+.logo a {
+    font-size: 2.0rem;
+    font-weight: 700;
+    color: var(--dark-bg);
+    text-decoration: none;
+}
+
+/* --- Logo Specific Colors --- */
+.logo a .logo-code {
+    color: var(--dark-bg); /* Orange */
+}
+
+.logo a .logo-quiz {
+    color: #00a4e4; /* Light Blue */
+}
+
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+    color: var(--primary-color);
+}
+
+.main-nav a.nav-link-logout {
+    color: var(--danger-color);
+}
+
+.main-footer {
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: auto;
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+}
+
+/* --- 3. Forms (Login & Signup) --- */
+.form-container {
+    max-width: 500px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="number"],
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.radio-group {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.form-link {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+/* --- 4. Buttons & Messages --- */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 0.9rem;
+    border: none;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+    background-color: var(--primary-dark);
+}
+
+.error-message {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 1rem;
+    border: 1px solid #f5c6cb;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+}
+
+.success-message {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 1rem;
+    border: 1px solid #c3e6cb;
+    border-radius: 5px
+}
+
+/* --- 13. Results Page Styles --- */
+.results-summary {
+    text-align: center;
+    background-color: #e7f5ff;
+    border-left: 5px solid var(--primary-color);
+    margin-bottom: 2rem;
+}
+
+.question-review-block .options-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.option-review {
+    padding: 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: #f8f9fa;
+    position: relative; /* Needed for the indicator */
+}
+
+/* Style for the correct answer (ALWAYS green) */
+.option-review.is-correct {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+    font-weight: 600;
+}
+
+/* Style for the user's choice IF it was wrong (red) */
+.option-review.is-user-choice.is-wrong {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+    text-decoration: line-through;
+}
+
+/* Adds a "Your choice" indicator */
+.option-review.is-user-choice::after {
+    content: '✓ Your choice';
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--primary-dark);
+}
+
+/* --- Leaderboard Specific Styles --- */
+
+.table-container {
+    overflow-x: auto; /* Ensures table is scrollable on small screens */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow);
+    border-radius: var(--border-radius);
+    overflow: hidden; /* Ensures rounded corners apply to content */
+}
+
+table th,
+table td {
+    padding: 1rem 1.2rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+table th {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+table tbody tr:last-child td {
+    border-bottom: none; /* No border for the last row */
+}
+
+table tbody tr:hover {
+    background-color: #f0f0f0; /* Subtle hover effect */
+}
+
+.action-links a {
+    margin-right: 1.5rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.action-links a:last-child {
+    margin-right: 0; /* No margin on the last link */
+}
+
+.action-links a.link-danger {
+    color: var(--danger-color);
+}
+
+.btn-sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    display: inline-block; /* Allows side-by-side buttons */
+}
+
+/* Specific styles for top ranks on leaderboard */
+.rank-1 {
+    background-color: #ffebcc; /* Light Gold */
+    font-weight: bold;
+    color: #a0522d; /* Sienna for contrast */
+}
+
+.rank-2 {
+    background-color: #e0e0e0; /* Light Silver */
+    font-weight: bold;
+    color: #5a5a5a;
+}
+
+.rank-3 {
+    background-color: #d4cec3; /* Light Bronze */
+    font-weight: bold;
+    color: #6a4f41;
+}
+
+/* Optional: Add a subtle border or shadow for distinction */
+.rank-1, .rank-2, .rank-3 {
+    border: 2px solid;
+}
+.rank-1 { border-color: #ffd700; } /* Gold border */
+.rank-2 { border-color: #c0c0c0; } /* Silver border */
+.rank-3 { border-color: #cd7f32; } /* Bronze border */
+
+/* Ensure the rank number itself is prominent */
+.table-container tbody tr td:first-child strong {
+    font-size: 1.2em;
+}
+
+/* --- Leaderboard Medal Column Style (Corrected) --- */
+
+.medal-col-header,
+.medal-col {
+    padding-left: 0.5rem !important;  /* Space on the left of the medal */
+    padding-right: 1.5rem !important; /* Creates a larger space on the right, pushing the name away */
+    text-align: right;
+}
+
+.medal-col {
+    font-size: 1.2rem;
+}
+
+/* --- Admin Dashboard Styles --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    border-left: 5px solid var(--primary-color);
+}
+
+.stat-card h3 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    color: var(--text-dark);
+}
+
+.stat-card p {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0;
+    color: var(--primary-dark);
+}
+
+.management-links {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+}
+.management-links h2 {
+    margin-bottom: 1rem;
+}
+.management-links .btn {
+    display: inline-block;
+    width: auto;
+    margin-right: 1rem;
+}
+
+/* --- Analytics Page & Table Styles --- */
+
+.table-container h3 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.table-container th,
+.table-container td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table-container th {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.table-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-container tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* --- Home Page Quiz Grid & Search --- */
+.search-container {
+    margin-bottom: 2rem;
+}
+.search-container form {
+    display: flex;
+    gap: 1rem;
+}
+.search-container input {
+    flex-grow: 1; /* Makes the input field take up available space */
+    padding: 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 1rem;
+}
+.search-container button {
+    width: auto;
+    display: inline-block;
+}
+
+.category-section {
+    margin-bottom: 3rem;
+}
+.category-section h2 {
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.quiz-card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    overflow: hidden; /* Keeps image corners rounded */
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.quiz-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.quiz-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover; /* Ensures image covers the area without distortion */
+}
+
+.quiz-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Makes the content area expand */
+}
+
+.quiz-content h3 {
+    margin-top: 0;
+    font-size: 1.3rem;
+}
+
+.quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto; /* Pushes meta info and button to the bottom */
+    padding-top: 1rem;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.quiz-content .btn {
+    margin-top: 1rem;
+    padding: 0.15rem; /* Reduced from 0.9rem */
+    font-size: 1.4rem;   /* Reduced from 1.1rem */
+}
+
+.link-danger-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--danger-color);
+    font-weight: 600;
+    font-family: var(--font-family);
+    font-size: inherit; /* Makes it the same size as the surrounding text */
+    cursor: pointer;
+    text-decoration: none;
+}
+.link-danger-btn:hover {
+    text-decoration: underline;
+}
+
+/* --- New Home Page UI Styles --- */
+.home-container {
+    max-width: 1400px; /* Wider container for this page */
+}
+
+.hero-section {
+    text-align: center;
+    padding: 4rem 2rem;
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    margin-bottom: 2rem;
+}
+
+.hero-section h1 {
+    font-size: 2.8rem;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.search-container-home {
+    max-width: 600px;
+    margin: 1.5rem auto 0;
+}
+
+.search-container-home form {
+    position: relative;
+}
+
+.search-container-home input {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 50px;
+    outline: none;
+}
+
+.search-container-home button {
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.topic-browser {
+    margin-bottom: 2rem;
+}
+
+.topic-bubbles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.topic-bubble {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 25px;
+    text-decoration: none;
+    color: var(--text-dark);
+    background-color: var(--card-bg);
+    transition: all 0.2s ease;
+}
+
+.topic-bubble:hover {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border-color: var(--primary-color);
+}
+
+/* --- Modal (Popup) Styles --- */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 2rem;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    border-radius: var(--border-radius);
+    text-align: center;
+    position: relative;
+}
+
+.modal-close-btn {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#modal-quiz-title {
+    display: block;
+    font-size: 1.5rem;
+    margin: 1rem 0;
+}
+
+#modal-start-btn {
+    display: inline-block;
+    width: auto;
+    margin-top: 1rem;
+}
+
+/* --- Custom Heading Colors for Student Pages --- */
+
+.dashboard-container h2,
+.dashboard-container h3,
+.home-container h2,
+.home-container h3 {
+    color: var(--primary-color); /* This is your dark blue variable: #042A38 */
+}
+
+/* --- Hero Catchphrase Colors (Carousel Fix) --- */
+
+.slide-content h1 .hero-code {
+    color: #F28500; 
+}
+
+.slide-content h1 .hero-quiz {
+    color: #00a9ec; /* Your Light Blue */
+}
+/* --- Search Results Page Style --- */
+
+.search-results-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* --- Modal (Popup) Button Fix --- */
+
+.modal-content .btn {
+    display: inline-block; /* Prevents the button from stretching to full width */
+    width: auto;           /* Sets the width based on the text inside */
+    padding: 0.8rem 2.5rem;  /* Adjusts the horizontal padding for a better look */
+}
+
+/* --- Search Results Header Alignment --- */
+.search-results-header {
+    margin-bottom: 2rem; /* Keep existing styles */
+    text-align: left;    /* Aligns content to the left */
+}
+
+/* --- Icon & Text Back Button Style --- */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 25px;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-decoration: none;
+    background-color: var(--card-bg); /* ADDED: This makes the background white by default */
+    transition: background-color 0.2s ease;
+}
+
+.back-link:hover {
+    background-color: #e2e6ea;
+}
+
+.back-link::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid var(--primary-color);
+    border-right: 2px solid var(--primary-color);
+    transform: rotate(-135deg);
+    margin-top: 2px;
+}
+
+/* --- Success Message Alert Style --- */
+
+.alert-message {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid transparent;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+}
+
+.alert-success {
+    color: #0f5132;
+    background-color: #d1e7dd;
+    border-color: #badbcc;
+}
+
+/* --- Compact & Styled Form Action Buttons (Final) --- */
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    justify-content: center;
+}
+
+/* Base styles for all action buttons */
+.form-actions .btn,
+.form-actions .btn-danger {
+    width: auto;
+    flex-grow: 1;
+    max-width: 200px;
+    padding: 0.7rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    border: 3px solid;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Submit Button Style (Unchanged) */
+.form-actions .btn {
+    background-color: #e7f5ff;
+    border-color: var(--primary-dark);
+    color: var(--primary-dark);
+}
+
+.form-actions .btn:hover {
+    background-color: var(--primary-dark);
+    color: #ffffff;
+}
+
+/* Red Cancel/Danger Button Style (UPDATED with darker red) */
+.form-actions .btn-danger {
+    background-color: #fcebeb; /* Light red interior (unchanged) */
+    border-color: #B22222; /* Moderately darker red */
+    color: #B22222; /* Moderately darker red */
+}
+
+.form-actions .btn-danger:hover {
+    background-color: #B22222; /* Moderately darker red */
+    color: #ffffff; /* White text on hover */
+}
+
+/* --- Hero Carousel Styles --- */
+.hero-carousel {
+    position: relative;
+    width: 100%;
+    max-width: 1400px; /* Or your preferred max-width */
+    margin: 0 auto 2rem;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    min-height: 400px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--text-light);
+    background-size: cover;
+    background-position: center;
+}
+
+/* Dark overlay for text readability */
+.carousel-slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.slide-content {
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+}
+
+.slide-content h1, .slide-content h2 {
+    font-size: 2.8rem;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.slide-content .btn, .slide-content .btn-secondary {
+    display: inline-block;
+    width: auto;
+}
+
+/* Navigation Dots */
+.carousel-nav {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 3;
+}
+
+/* Navigation Dots (Corrected for perfect circle) */
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    border: none;
+    padding: 0; /* ADDED: This removes the default button padding */
+    transition: background-color 0.3s ease;
+}
+.carousel-dot.active,
+.carousel-dot:hover {
+    background-color: #ffffff;
+}
+
+/* --- Carousel Button Fixes --- */
+
+/* Base styles for buttons inside a slide */
+.slide-content .btn,
+.slide-content .btn-secondary {
+    display: inline-block;
+    width: auto;
+    padding: 0.8rem 1.8rem;
+    font-size: 1.1rem;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Style for the secondary (View My Profile / Create Account) button */
+.slide-content .btn-secondary {
+    background-color: transparent;
+    border: 2px solid #ffffff; /* White border */
+    color: #ffffff; /* White text */
+}
+
+.slide-content .btn-secondary:hover {
+    background-color: #ffffff;
+    color: var(--dark-bg); /* Dark blue text on hover */
+}
